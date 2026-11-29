@@ -98,6 +98,22 @@ incus shell "${VM_NAME}"
 incus file push ~/.inputrc --uid 0 --gid 0 vm-20261115-200643/root
 incus file push ~/gitdir/skel/.bashrc-minimal --uid 0 --gid 0 vm0/home/una/.bashrc
 ctrl-AA q  # in tmux to get out of console
+#######################
+incus profile set "$profile" limits.memory="$memory" security.secureboot=false cloud-init.vendor-data="$vendor_data"
+incus launch "$image" "$name" --vm -p default -p "$profile"
+######################
+1. incus profile create archvm
+2. incus profile set archvm limits.memory=4GiB security.secureboot=false
+3. incus launch images:archlinux archvm2 --vm -p default -p archvm
+4. incus shell archvm2
+#####################
+## Default only
+# incus launch images:archlinux my_v3 --vm -c security.secureboot=false
+## Default + archvm
+# incus launch images:archlinux my_v3 --vm -p default -p archvm
+## One off
+# incus launch images:archlinux my_v3 --vm -p default -p archvm -c limits.memory=4GiB
+#
 EOF
 }
 
