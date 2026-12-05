@@ -112,8 +112,10 @@ incus launch "$image" "$name" --vm -p default -p "$profile"
 ## Default + archvm
 # incus launch images:archlinux my-v3 --vm -p default -p archvm
 ## One off
+# incus profile set archvm limits.memory=4GiB security.secureboot=false
 # incus launch images:archlinux my-v3 --vm -p default -p archvm -c limits.memory=4GiB
-#
+# incus launch images:archlinux my-"$(( $RANDOM/100 ))" --vm -p default -p archvm -c limits.memory=4GiB
+# incus profile set arch-custom cloud-init.vendor-data="$(cat mirror.yaml)"
 EOF
 }
 

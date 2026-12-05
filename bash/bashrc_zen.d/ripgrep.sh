@@ -145,5 +145,7 @@ rg 'def ' -t py
 rg 'import' -g '*.ts' -g '!*.d.ts'
 rg --files or -l
 ###
+rg 'pattern' --max-depth 2
+rg -uuu 'pattern' # disable all 'ignore' fiters
 EOF
 }
