@@ -108,11 +108,11 @@ incus launch "$image" "$name" --vm -p default -p "$profile"
 4. incus shell archvm2
 #####################
 ## Default only
-# incus launch images:archlinux my_v3 --vm -c security.secureboot=false
+# incus launch images:archlinux my-v3 --vm -c security.secureboot=false
 ## Default + archvm
-# incus launch images:archlinux my_v3 --vm -p default -p archvm
+# incus launch images:archlinux my-v3 --vm -p default -p archvm
 ## One off
-# incus launch images:archlinux my_v3 --vm -p default -p archvm -c limits.memory=4GiB
+# incus launch images:archlinux my-v3 --vm -p default -p archvm -c limits.memory=4GiB
 #
 EOF
 }
