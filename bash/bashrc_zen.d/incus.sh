@@ -171,7 +171,7 @@ incus_launch_arch() {
   local timeout=600 # seconds, for the whole cloud-init wait (upgrade + packages)
 
   # Installed on first boot, after a full upgrade (pacman -Syu).
-  local packages=(git tmux sudo jq bash-completion curl nvim wget base jc jo uv htmlq socat vim zip unzip 7zip bind-tools pwgen nginx httpie dos2unix)
+  local packages=(git tmux sudo jq bash-completion curl nvim wget openssh base jc jo uv htmlq socat vim zip unzip 7zip bind-tools pwgen nginx httpie dos2unix)
   local user=una # created in group wheel, shell bash, password locked
 
   # The mirrorlist written into every new VM. Quoted heredoc, so pacman's
@@ -241,6 +241,7 @@ EOF
     '    shell: /bin/bash' \
     '    lock_passwd: true' \
     'package_upgrade: true' \
+    'ssh_genkeytypes: []' \
     'packages:'
   local pkg
   for pkg in "${packages[@]}"; do
