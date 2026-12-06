@@ -111,11 +111,41 @@ incus launch "$image" "$name" --vm -p default -p "$profile"
 # incus launch images:archlinux my-v3 --vm -c security.secureboot=false
 ## Default + archvm
 # incus launch images:archlinux my-v3 --vm -p default -p archvm
-## One off
+####################### START HERE #######################
 # incus profile set archvm limits.memory=4GiB security.secureboot=false
 # incus launch images:archlinux my-v3 --vm -p default -p archvm -c limits.memory=4GiB
 # incus launch images:archlinux my-"$(( $RANDOM/100 ))" --vm -p default -p archvm -c limits.memory=4GiB
 # incus profile set arch-custom cloud-init.vendor-data="$(cat mirror.yaml)"
+## vendor data
+printf -v vendor_data '%s\n' '#cloud-config' 'write_files:' '  - path: /etc/pacman.d/mirrorlist' '    encoding: b64' "    content: $b64" '    owner: root:root' "    permissions: '0644'" '  - path: /etc/sudoers.d/10-wheel' '    content: "%wheel ALL=(ALL:ALL) ALL\n"' '    owner: root:root' "    permissions: '0440'" 'users:' "  - name: $user" '    groups: wheel' '    shell: /bin/bash' '    lock_passwd: true' 'package_upgrade: true' 'ssh_genkeytypes: []' 'packages:'
+incus profile set arch-custom cloud-init.vendor-data="${vendor_data}"
+printf '%s\n' "$vendor_data"
+-->
+#cloud-config
+write_files:
+  - path: /etc/pacman.d/mirrorlist
+    encoding: b64
+    content:
+    owner: root:root
+    permissions: '0644'
+  - path: /etc/sudoers.d/10-wheel
+    content: "%wheel ALL=(ALL:ALL) ALL\n"
+    owner: root:root
+    permissions: '0440'
+users:
+  - name:
+    groups: wheel
+    shell: /bin/bash
+    lock_passwd: true
+package_upgrade: true
+ssh_genkeytypes: []
+packages:
+-->
+local packages=(git tmux sudo jq bash-completion curl nvim wget openssh base jc jo uv htmlq socat vim zip unzip 7zip bind-tools pwgen nginx httpie dos2unix)
+local pkg
+for pkg in "${packages[@]}"; do
+  vendor_data+="  - $pkg"$'\n'
+done
 EOF
 }
 
