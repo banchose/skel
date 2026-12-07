@@ -5,9 +5,8 @@ download_timeout: 3600 # download will timeout after 3600 seconds
 repos:
   archlinux:
     urls:
-      - http://mirrors.mit.edu/archlinux
-      - http://mirrors.rit.edu/archlinux
-      - http://mirrors.kernel.org/archlinux
+      - https://mirrors.mit.edu/archlinux
+      - https://mirrors.rit.edu/archlinux
 #  quarry:
 #    url: http://pkgbuild.com/~anatolik/quarry/x86_64
 #  sublime:
