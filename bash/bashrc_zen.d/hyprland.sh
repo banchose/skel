@@ -6,8 +6,9 @@
 }
 command -v hyprctl >/dev/null 2>&1 || return 0
 
-alias edithypr='nvim ~/gitdir/configs/pi/projs/hyprland/my-config/hyprland.lua'
-alias edithyprl='nvim ~/.config/hypr/hyprland.lua'
+alias edithyprlua='nvim ~/gitdir/configs/pi/projs/hypr/my-config/hyprland.lua'
+alias edithyprlual='nvim ~/.config/hypr/hyprland.lua'
+alias edithypr='nvim ~/gitdir/skel/bash/bashrc_zen.d/hyprland.sh'
 
 dimon() {
   hyprctl eval 'hl.config({ decoration = { dim_inactive = true } })' # turn on dimming of inactive windows
