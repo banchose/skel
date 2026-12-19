@@ -4,7 +4,6 @@ auser=api
 # user=admin
 
 alias catchup='gitseal;gitsync;pibak;uv tool upgrade --all;flatpak -y update;docker images | while  read col1 rest;do echo $col1;docker pull $col1;done;yay -y;docker system prune -f'
-alias editlocal='nvim ~/gitdir/skel/bash/bashrc_zen.d/local.sh'
 
 function getjwt() {
   curl -X POST -s -k -u "${auser}:${heliospass}" https://helios.example.net/api/v2/auth/jwt
