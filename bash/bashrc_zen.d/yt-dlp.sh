@@ -14,6 +14,7 @@ TestLink='https://www.youtube.com/watch?v=_7dfFtAPVHE'
 VidDir=~/y/youtube-down/
 
 alias cdy='cd /dsk/n1/youtube-down'
+alias edityltp="nvim ~/gitdir/skel/bash/bashrc_zen.d/yt-dlp.sh"
 
 mm() {
   cd ~/y/youtube-down/ || return
@@ -27,7 +28,7 @@ mm() {
 
   # Only run mpv if a file was selected
   if [[ -n "$file" ]]; then
-    mpv --no-audio-display "$file"
+    mpv --no-audio-display "$file" >/dev/null 2>&1 &
   else
     echo "No file selected."
   fi
