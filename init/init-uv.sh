@@ -35,11 +35,14 @@ export PATH="$HOME/go/bin:$PATH"
 #   cargo install cargo-update fd-find ripgrep
 # fi
 
+## Install rust
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 # chargo installs
 cargo install atac --locked # web tui
 cargo install trippy --locked
 cargo install dnsglobe --locked
-
+cargo install nu --locked --features full
+## Install uv
 command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh
 uv self update
 
