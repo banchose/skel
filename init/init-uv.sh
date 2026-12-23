@@ -5,6 +5,7 @@
 
 set -xuo pipefail
 
+export PATH="$HOME/.local/cargo:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 
@@ -35,7 +36,9 @@ export PATH="$HOME/go/bin:$PATH"
 # fi
 
 # chargo installs
-# cargo install atac --locked    # web tui
+cargo install atac --locked # web tui
+cargo install trippy --locked
+cargo install dnsglobe --locked
 
 command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh
 uv self update
@@ -71,7 +74,6 @@ uv tool install twisted
 uv tool install flask
 uv tool install pylint
 uv tool install django
-uv tool install jupyter
 uv tool install openai
 uv tool install open-terminal
 uv tool install csvkit
@@ -82,19 +84,31 @@ uv tool install glances
 uv tool install 'litellm[proxy]' --python 3.13
 
 uv tool install ptpython \
-  --with requests --with httpx --with networkx --with flake8 --with pyflakes --with html2text --with isort --with posting --with icecream --with pendulum --with httpx --with uv --with 'litellm[proxy]' --with boto3
+  --with requests \
+  --with httpx \
+  --with flake8 \
+  --with pyflakes \
+  --with html2text \
+  --with isort \
+  --with posting \
+  --with icecream \
+  --with python-dateutil \
+  --with cryptography \
+  --with pendulum \
+  --with httpx \
+  --with networkx \
+  --with uv \
+  --with boto3
 
 #
 # uv tool install --upgrade --python 3.13 ipython \
 uv tool install --upgrade ipython \
   --with boto3 \
+  --with requests \
   --with sqlite-utils \
   --with boltons \
-  --with beautifulsoup4 \
   --with psutils \
-  --with howdoi \
   --with pydantic \
-  --with kubernetes \
   --with python-dateutil \
   --with cryptography \
   --with black \
@@ -105,20 +119,10 @@ uv tool install --upgrade ipython \
   --with certifi \
   --with httpx \
   --with networkx \
-  --with pandas \
   --with anthropic \
   --with esptool \
   --with numpy \
   --with ipython-extensions \
-  --with llm \
-  --with 'litellm[proxy]' \
-  --with llm-tools-exa \
-  --with llm-openrouter \
-  --with llm-fragments-github \
-  --with llm-anthropic \
-  --with llm-tools-simpleeval \
-  --with llm-python \
-  --with llm-jq \
   --with httpie \
   --with uv \
   --with open-terminal
