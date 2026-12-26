@@ -151,6 +151,15 @@ astro() {
 
 }
 
+get_oil() {
+  readonly scriptfile=~/gitdir/skel/waybar/scripts/oil_price.sh
+  [[ -r ${scriptfile} ]] || {
+    echo "Can not read:  ${scriptfile}"
+    return 1
+  }
+  "${scriptfile}"
+}
+
 nvims() {
 
   # This just gets a string from fzf and that sting must match
